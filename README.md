@@ -1,15 +1,35 @@
-# Telecom Customer Churn - Data Cleaning & Preparation
+# 📊 Telecom Customer Churn - Cleaning & Feature Engineering
 
-## Overview
-This repository contains the data cleaning workflow and cleaned dataset for the public **Maven Analytics Telecom Customer Churn** dataset (7,043 rows, 38 columns).
+## 📑 Project Overview
+- **Datasets:** Maven Analytics Telecom Churn (7,043 rows) & Census Population (1,671 rows).
+- **Task:** Identify missing values, duplicates, and incorrect types, clean the data, merge secondary data, and engineer business features.
 
-## Cleaning & Data Quality Steps Applied
+---
 
-1. **Duplicate Records:** Checked using `df.duplicated().sum()`. No duplicate records were found (0 duplicates).
-2. **Missing Value Treatment:**
-   - **Categorical Offer:** Filled 3,877 missing values in `Offer` with `'No Offer'`.
-   - **Exit Feedback:** Filled 5,174 missing values in `Churn Category` and `Churn Reason` with `'No Churn'` for active customers.
-   - **Phone Add-ons:** Filled 682 missing values in `Multiple Lines` with `'No Phone Service'`.
-   - **Internet Add-ons:** Filled 1,526 missing values across `Internet Type`, `Online Security`, `Online Backup`, `Device Protection Plan`, `Premium Tech Support`, `Streaming TV`, `Streaming Movies`, `Streaming Music`, and `Unlimited Data` with `'No Internet Service'`.
-   - **Numerical Charges:** Filled missing values in `Avg Monthly Long Distance Charges` and `Avg Monthly GB Download` with `0`.
-3. **Data Quality Verification:** Verified using `df_clean.isnull().sum().sum()`, confirming zero missing values remain across all 38 columns.
+## 🧹 Data Cleaning Summary
+
+- **Duplicate Audit:** `0` duplicate rows found.
+- **Missing Values:**
+  - `Offer` $\rightarrow$ `'No Offer'` (3,877 rows)
+  - `Churn Category` & `Churn Reason` $\rightarrow$ `'No Churn'` (5,174 active rows)
+  - `Multiple Lines` $\rightarrow$ `'No Phone Service'` (682 rows)
+  - `Internet Type` & 7 Add-ons $\rightarrow$ `'No Internet Service'` (1,526 rows)
+  - Numerical Charges (`Long Distance`, `GB Download`) $\rightarrow$ `0`
+- **Data Type Fixes:** Converted `Zip Code` to string (`str`) in both files for proper merging.
+- **Data Merging:** Left-merged census population on `Zip Code` with city median fallback.
+
+---
+
+## ⚙️ Engineered Features
+
+- **`Total_Subscribed_Addons`** (0–7 count) $\rightarrow$ **Service Stickiness**
+- **`Surprise_Fee_Ratio`** (Extra Fees ÷ Total Revenue) $\rightarrow$ **Bill Shock Index**
+- **`Household_Anchor_Score`** (Married + Dependents + Referrals) $\rightarrow$ **Family Ties**
+- **`Tenure_Cohort`** (0–6m, 6–12m, 1–2y, 2–4y, 4y+) $\rightarrow$ **Lifecycle Risk**
+- **`Area_Density_Type`** (Urban vs. Rural) $\rightarrow$ **Market Competition**
+
+---
+
+## 🛠️ Tools Used
+- **Language & Libraries:** Python 3.x, Pandas, NumPy
+- **Environment:** Google Colab, GitHub
