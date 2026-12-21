@@ -30,6 +30,15 @@
 
 ---
 
+## Exploratory Data Analysis (EDA)
+
+- **Early tenure risk:** Churn is highest in `0–6 Months` (**77.17%**) and falls to **9.51%** at `4+ Years`.
+- **Service bundling:** Higher `Total_Subscribed_Addons` aligns with lower churn than single-service plans.
+- **Household & area density:** Higher `Household_Anchor_Score` generally lowers churn (with a non-linear spike at score `2` flagged for follow-up); `High Density (Urban)` cohorts show higher churn pressure than `Low Density (Rural)`.
+- **Root causes:** `Churn Category` and top 10 `Churn Reason` breakdowns separate competitive losses from service/billing issues.
+
+---
+
 ## 🛠️ Tools Used
 - **Language & Libraries:** Python 3.x, Pandas, NumPy
 - **Environment:** Google Colab, GitHub
